@@ -4,6 +4,7 @@ import { useAuth } from '../hooks/useAuth';
 import { ENERGIA_COLORS } from '../utils/profiles';
 import { BandeirinhaSVG } from '../components/Bandeirinhas';
 import LoadingSpinner from '../components/LoadingSpinner';
+import WalletBadge from '../components/WalletBadge';
 import api from '../utils/api';
 import toast from 'react-hot-toast';
 
@@ -69,7 +70,10 @@ export default function Matches() {
             <h1 className="font-display text-xl font-bold" style={{ color: '#4B1E6D' }}>Par Ideal</h1>
             <p className="text-xs" style={{ color: '#C79A3B' }}>Encontre sua conexão junina 💘</p>
           </div>
-          <button onClick={() => navigate('/')} className="text-xs font-medium px-3 py-1.5 rounded-lg" style={{ color: '#6F2DA8' }}>← Voltar</button>
+          <div className="flex items-center gap-2">
+            <WalletBadge />
+            <button onClick={() => navigate('/')} className="text-xs font-medium px-3 py-1.5 rounded-lg" style={{ color: '#6F2DA8' }}>← Voltar</button>
+          </div>
         </div>
       </header>
 
