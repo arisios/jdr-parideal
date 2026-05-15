@@ -50,7 +50,7 @@ export default function Matches() {
         toast('Like removido');
       } else {
         const { data } = await api.post(`/matches/${profileId}/like`);
-        if (data.matched) { toast.success('💘 É um match! Podem conversar agora!', { duration: 5000 }); fetchAll(); return; }
+        if (data.matched) { toast.success('💘 É um match! Podem conversar agora!', { duration: 5000 }); toast('🪙 Moedas de match adicionadas!', { icon: '🪙', duration: 3000 }); fetchAll(); return; }
         else toast.success('💜 Curtida enviada!');
       }
       setMatches(prev => prev.map(m => m.id === profileId ? { ...m, liked: !currentlyLiked } : m));

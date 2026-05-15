@@ -54,6 +54,7 @@ export default function Result() {
       setShareToken(res.data.share_token);
       setSaved(true);
       toast.success('Perfil salvo! 🎉');
+      toast('🪙 Moedas adicionadas à sua carteira!', { icon: '🪙', duration: 3000 });
     } catch (err) {
       toast.error(err.response?.data?.error || 'Erro ao salvar perfil');
     } finally {
