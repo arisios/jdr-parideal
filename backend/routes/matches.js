@@ -2,6 +2,7 @@ const express = require('express');
 const { getDb } = require('../database/db');
 const { authMiddleware } = require('../middleware/auth');
 const { calcScore, buildProfile } = require('./profiles');
+const { emitirMoedas } = require('../../../../shared/wallet-emit');
 
 const router = express.Router();
 
@@ -53,6 +54,12 @@ router.post('/:profileId/like', authMiddleware, (req, res) => {
 
   // Verificar match mútuo
   const mutual = !!db.prepare('SELECT id FROM likes WHERE from_profile_id=? AND to_profile_id=?').get(targetId, mine.id);
+  if (mutual) {
+    // Emitir moedas para os dois ao dar match
+    const otherProfile = db.prepare('SELECT user_id FROM profiles WHERE id=?').get(targetId);
+    emitirMoedas(req.user.id, 'match');
+    if (otherProfile?.user_id) emitirMoedas(otherProfile.user_id, 'match');
+  }
   res.json({ success: true, matched: mutual });
 });
 
