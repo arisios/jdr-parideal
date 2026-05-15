@@ -4,6 +4,7 @@ const path = require('path');
 const multer = require('multer');
 const { getDb } = require('../database/db');
 const { optionalAuth, authMiddleware } = require('../middleware/auth');
+const { emitirMoedas } = require('../../../../shared/wallet-emit');
 
 const router = express.Router();
 
@@ -81,6 +82,8 @@ router.post('/save', optionalAuth, upload.single('foto'), (req, res) => {
   const result = db.prepare(`INSERT INTO profiles (user_id,profile_id,profile_name,q1,q2,q3,q4,energia,allow_match,allow_divulgar,foto_path,share_token) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`)
     .run(req.user?.id || null, profile.profileId, profile.profileName, Number(q1), Number(q2), Number(q3), Number(q4), profile.energia,
       allow_match ? 1 : 0, allow_divulgar ? 1 : 0, foto_path, share_token);
+
+  if (req.user?.id) emitirMoedas(req.user.id, 'parideal_perfil');
 
   res.status(201).json({ id: result.lastInsertRowid, share_token, share_url: `/p/${share_token}`, ...profile });
 });
